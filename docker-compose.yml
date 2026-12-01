@@ -1,0 +1,23 @@
+# Les sources sont montées en LECTURE SEULE. Le port n'est publié que sur 127.0.0.1.
+x-common: &common
+  build: .
+  user: "${UID:-1000}:${GID:-1000}"
+  volumes:
+    - ${DATA_DIR:-/home/hychion/USAIDLEAK/extracted}:/data:ro
+    - ./db:/db
+
+services:
+  ingest:
+    <<: *common
+    profiles: ["ingest"]
+    command: ["python", "-P", "-m", "usaidviz.ingest", "--data", "/data", "--db", "/db/usaid.sqlite"]
+    environment: {PYTHONPATH: /app/src}
+  web:
+    <<: *common
+    ports: ["127.0.0.1:8000:8000"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp"]
+    environment: {DB_PATH: /db/usaid.sqlite, DATA_DIR: /data}
+    restart: unless-stopped

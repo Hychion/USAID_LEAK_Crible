@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USAID Leak Viz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>USAID Leak Viz</h1>
+  <nav>
+    <button data-tab="docs" class="on">Documents</button>
+    <button data-tab="graph">Graphe</button>
+    <button data-tab="time">Chronologie</button>
+    <button data-tab="search">Recherche</button>
+  </nav>
+  <span id="stats"></span>
+</header>
+<p class="note">L'indice d'attention aide à prioriser la lecture : il compte des motifs lexicaux, il ne prouve rien.
+Chaque point est justifié par un extrait dans la fiche du document.</p>
+
+<main>
+<section id="tab-docs">
+  <div class="bar">
+    <input id="f-q" placeholder="texte…">
+    <select id="f-type"><option value="">tous types</option></select>
+    <select id="f-cat"><option value="">toutes catégories</option></select>
+    <select id="f-theme"><option value="">tous sujets</option></select>
+    <select id="f-country"><option value="">tous pays</option></select>
+    <label>indice ≥ <input id="f-score" type="number" value="0" min="0" step="1" style="width:4em"></label>
+    <select id="f-sort"><option value="score">tri : indice</option><option value="date">tri : date</option></select>
+    <span id="count"></span>
+  </div>
+  <div class="split">
+    <div id="list"></div>
+    <div id="detail"><p class="muted">Sélectionne un document.</p></div>
+  </div>
+</section>
+
+<section id="tab-graph" hidden>
+  <div class="bar">
+    <select id="g-layer">
+      <option value="people">Correspondance (personnes)</option>
+      <option value="orgs">Organisations co-citées</option>
+      <option value="countries">Organisations ↔ pays</option>
+    </select>
+    <label>poids min <input id="g-w" type="number" value="2" min="1" style="width:4em"></label>
+    <label>indice doc ≥ <input id="g-s" type="number" value="0" min="0" style="width:4em"></label>
+    <span id="g-info" class="muted"></span>
+  </div>
+  <svg id="graph"></svg>
+</section>
+
+<section id="tab-time" hidden><svg id="timeline"></svg></section>
+
+<section id="tab-search" hidden>
+  <div class="bar"><input id="s-q" placeholder="mot, expression…" style="width:30em"><button id="s-go">Chercher</button></div>
+  <div id="s-res"></div>
+</section>
+</main>
+<script src="vendor/d3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
